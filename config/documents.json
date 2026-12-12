@@ -1,0 +1,222 @@
+{
+ "aadhaar": {
+  "title": "Aadhaar",
+  "carry": "e-Aadhaar print-out or original card"
+ },
+ "pan": {
+  "title": "PAN card",
+  "carry": "Original card"
+ },
+ "voter_id": {
+  "title": "Voter ID (EPIC)",
+  "carry": "Original card"
+ },
+ "driving_licence": {
+  "title": "Driving licence",
+  "carry": "Original, valid licence"
+ },
+ "bank_passbook": {
+  "title": "Bank passbook",
+  "carry": "Passbook with applicant's photo, bank stamp across the photo, latest entry within the last one month"
+ },
+ "electricity_bill": {
+  "title": "Electricity bill",
+  "carry": "Latest bill showing the same address as the application"
+ },
+ "water_bill": {
+  "title": "Water bill",
+  "carry": "Latest bill showing the same address as the application"
+ },
+ "gas_bill": {
+  "title": "Gas connection bill",
+  "carry": "Latest bill showing the same address as the application"
+ },
+ "phone_bill": {
+  "title": "Postpaid phone bill",
+  "carry": "Latest bill showing the same address as the application"
+ },
+ "rent_agreement": {
+  "title": "Rent agreement",
+  "carry": "Original agreement, address same as application"
+ },
+ "spouse_passport_copy": {
+  "title": "Spouse's passport",
+  "carry": "Copy of first and last page; address must match the application"
+ },
+ "parent_passport_copy": {
+  "title": "Parent's passport",
+  "carry": "Copy of first and last page"
+ },
+ "it_order": {
+  "title": "Income Tax assessment order",
+  "carry": "Original order"
+ },
+ "birth_certificate": {
+  "title": "Birth certificate",
+  "carry": "Original issued by Registrar of Births and Deaths / municipal authority, showing child's name, parents' names, date and place of birth"
+ },
+ "ssc": {
+  "title": "SSC / school leaving certificate",
+  "carry": "Original certificate"
+ },
+ "lic_bond": {
+  "title": "LIC policy bond",
+  "carry": "Original bond showing date of birth"
+ },
+ "higher_edu": {
+  "title": "Higher education certificate",
+  "carry": "Original HSC / diploma / degree certificate from the board or university"
+ },
+ "age50_proof": {
+  "title": "Proof of age above 50",
+  "carry": "Original date-of-birth proof"
+ },
+ "itr_proof": {
+  "title": "Income-tax payer proof",
+  "carry": "Assessment/return proof for the last year, with PAN card"
+ },
+ "professional_degree": {
+  "title": "Professional degree",
+  "carry": "Original degree certificate"
+ },
+ "govt_id": {
+  "title": "Government servant ID / certificate",
+  "carry": "Original ID or certificate"
+ },
+ "old_passport": {
+  "title": "Old passport",
+  "carry": "Original plus self-attested copy of first two and last two pages (including ECR/Non-ECR page, observation page and validity-extension page, if any)"
+ },
+ "old_passport_copy": {
+  "title": "Copy of old passport",
+  "carry": "Self-attested copy of first two and last two pages, if available"
+ },
+ "damaged_passport": {
+  "title": "Damaged passport",
+  "carry": "Original damaged passport"
+ },
+ "police_complaint": {
+  "title": "Police complaint for lost passport",
+  "carry": "Original police complaint receipt / police report"
+ },
+ "name_change_proof": {
+  "title": "Name change proof",
+  "carry": "Gazette notification, or newspaper advertisement cutting, showing the new name"
+ },
+ "parent_name_proof": {
+  "title": "Parent name change / correction proof",
+  "carry": "Gazette notification, or newspaper advertisement cutting"
+ },
+ "spouse_name_proof": {
+  "title": "Spouse name correction proof",
+  "carry": "Gazette notification, or newspaper advertisement cutting"
+ },
+ "father_aadhaar": {
+  "title": "Father's Aadhaar",
+  "carry": "e-Aadhaar print-out or original; name must match the application"
+ },
+ "mother_aadhaar": {
+  "title": "Mother's Aadhaar",
+  "carry": "e-Aadhaar print-out or original; name must match the application"
+ },
+ "father_death_cert": {
+  "title": "Father's death certificate",
+  "carry": "Original certificate"
+ },
+ "mother_death_cert": {
+  "title": "Mother's death certificate",
+  "carry": "Original certificate"
+ },
+ "marriage_cert": {
+  "title": "Marriage certificate",
+  "carry": "Original issued by Nagar Palika or Gram Panchayat"
+ },
+ "annexure_j": {
+  "title": "Annexure J: joint photo declaration of husband and wife",
+  "carry": "Prepared by office; both spouses sign; bring two latest joint photographs of husband and wife (self-attest on the photo)"
+ },
+ "spouse_aadhaar": {
+  "title": "Spouse's Aadhaar",
+  "carry": "e-Aadhaar print-out or original"
+ },
+ "spouse_death_cert": {
+  "title": "Death certificate of first spouse",
+  "carry": "Original certificate"
+ },
+ "divorce_decree": {
+  "title": "Divorce decree / order",
+  "carry": "Original or court-certified copy"
+ },
+ "dob_affidavit": {
+  "title": "Affidavit for change of date of birth",
+  "carry": "Affidavit stating the reason, prepared by office"
+ },
+ "magistrate_order": {
+  "title": "Magistrate / civil court order for DOB change",
+  "carry": "Original order (needed when the change is more than 2 years)"
+ },
+ "sex_affidavit": {
+  "title": "Sworn affidavit regarding change of sex",
+  "carry": "Original affidavit"
+ },
+ "sex_hospital_cert": {
+  "title": "Hospital certificate of sex change operation",
+  "carry": "Original certificate"
+ },
+ "annexure_c": {
+  "title": "Annexure C: declaration, one parent has not given consent",
+  "carry": "Prepared by office; signed by the applying parent with ID number, stating why the other parent has not consented"
+ },
+ "annexure_d": {
+  "title": "Annexure D: declaration by parents for minor",
+  "carry": "Prepared by office; signed by the parent(s), with ID/passport number"
+ },
+ "annexure_f": {
+  "title": "Annexure F: affidavit for lost / damaged passport",
+  "carry": "Prepared by office; signed by the applicant"
+ },
+ "parent_ids": {
+  "title": "Parents' ID (Aadhaar)",
+  "carry": "e-Aadhaar print-out or original of the parent(s)"
+ },
+ "parent_passports": {
+  "title": "Parents' passports, if they hold any",
+  "carry": "Original plus attested photocopy of both or either parent's passport"
+ },
+ "absent_passport": {
+  "title": "Absent parent's passport (colour copy)",
+  "carry": "Colour copy; make sure it is valid"
+ },
+ "absent_departure": {
+  "title": "Absent parent's departure stamp page (colour copy)",
+  "carry": "Colour copy of the passport page with the departure stamp"
+ },
+ "absent_residence_id": {
+  "title": "Absent parent's residence ID of that country (colour copy)",
+  "carry": "Colour copy; make sure it is valid"
+ },
+ "absent_visa": {
+  "title": "Absent parent's visa (colour copy)",
+  "carry": "Colour copy; must be valid, not expired"
+ },
+ "custody_order": {
+  "title": "Court order for custody of the child",
+  "carry": "Certified copy of the court order giving custody to the applying parent (the divorce decree if it states custody)"
+ },
+ "parent_death_cert": {
+  "title": "Death certificate of the deceased parent",
+  "carry": "Original certificate"
+ },
+ "tatkaal_ids": {
+  "title": "Tatkaal: out-of-turn ID documents",
+  "carry": "Any 3 originals (adult) or any 2 (minor) from: Aadhaar, Voter ID, service ID, SC/ST/OBC certificate, pension papers, PAN, bank/post-office passbook, student ID, driving licence, birth certificate, ration card"
+ },
+ "child_photo": {
+  "title": "Passport-size photograph (child below 4 years)",
+  "carry": "Recent colour photograph 4.5 cm x 3.5 cm on a plain white background, child's face clearly visible"
+ },
+ "applying_parent_id": {
+  "title": "Applying parent's Aadhaar",
+  "carry": "e-Aadhaar print-out or original; this parent must come with the child"
+ }
+}

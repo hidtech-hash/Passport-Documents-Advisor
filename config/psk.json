@@ -1,0 +1,25 @@
+{
+ "_note": "Edit freely. 'psks' = what the customer can pick under that RPO. 'cash_psks' = the only centres usable for damaged/lost passports (cash fee counter). Mumbai/Pune/Nagpur PSKs come from the passportindia.gov.in PSK list. Mumbai-RPO POPSK names come from older MEA/RPO documents: confirm against the portal's Check Appointment Availability page and edit. Empty list = staff types the centre name.",
+ "rpos": {
+  "Mumbai": {
+   "psks": ["Andheri (PSK)", "Lower Parel (PSK)", "Malad (PSK)", "Thane II (PSK)", "Nashik II (PSK)",
+            "Santacruz (POPSK)", "Sion (POPSK)", "Vashi (POPSK)", "Vikhroli (POPSK)", "Dombivli (POPSK)", "Bhiwandi (POPSK)",
+            "Rajapur (POPSK)", "Aurangabad (POPSK)", "Jalgaon (POPSK)", "Bhusawal (POPSK)", "Dhule (POPSK)", "Silvassa (POPSK)", "Daman (POPSK)"],
+   "cash_psks": ["Lower Parel (PSK)", "Andheri (PSK)", "Malad (PSK)"]
+  },
+  "Pune": {"psks": ["Pune (PSK)", "Solapur (PSLK)"], "cash_psks": []},
+  "Nagpur": {"psks": ["Nagpur (PSK)"], "cash_psks": []},
+  "Goa": {"psks": ["Panaji (PSK)"], "cash_psks": []},
+  "Ahmedabad": {"psks": [], "cash_psks": []}, "Amritsar": {"psks": [], "cash_psks": []}, "Bareilly": {"psks": [], "cash_psks": []},
+  "Bengaluru": {"psks": [], "cash_psks": []}, "Bhopal": {"psks": [], "cash_psks": []}, "Bhubaneswar": {"psks": [], "cash_psks": []},
+  "Chandigarh": {"psks": [], "cash_psks": []}, "Chennai": {"psks": [], "cash_psks": []}, "Cochin": {"psks": [], "cash_psks": []},
+  "Coimbatore": {"psks": [], "cash_psks": []}, "Dehradun": {"psks": [], "cash_psks": []}, "Delhi": {"psks": [], "cash_psks": []},
+  "Ghaziabad": {"psks": [], "cash_psks": []}, "Guwahati": {"psks": [], "cash_psks": []}, "Hyderabad": {"psks": [], "cash_psks": []},
+  "Jaipur": {"psks": [], "cash_psks": []}, "Jalandhar": {"psks": [], "cash_psks": []}, "Jammu": {"psks": [], "cash_psks": []},
+  "Kolkata": {"psks": [], "cash_psks": []}, "Kozhikode": {"psks": [], "cash_psks": []}, "Lucknow": {"psks": [], "cash_psks": []},
+  "Madurai": {"psks": [], "cash_psks": []}, "Patna": {"psks": [], "cash_psks": []}, "Raipur": {"psks": [], "cash_psks": []},
+  "Ranchi": {"psks": [], "cash_psks": []}, "Shimla": {"psks": [], "cash_psks": []}, "Srinagar": {"psks": [], "cash_psks": []},
+  "Surat": {"psks": [], "cash_psks": []}, "Tiruchirappalli": {"psks": [], "cash_psks": []}, "Trivandrum": {"psks": [], "cash_psks": []},
+  "Vijayawada": {"psks": [], "cash_psks": []}, "Visakhapatnam": {"psks": [], "cash_psks": []}
+ }
+}

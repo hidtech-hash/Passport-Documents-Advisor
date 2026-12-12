@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{font:11.5px/1.45 "Segoe UI",Arial,sans-serif;color:#1b2430;margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #16466f;padding-bottom:6px}
+.top h1{font-size:17px;margin:0;color:#16466f}.top .id{text-align:right;font-size:11px;color:#444}
+.rpo{margin:10px 0;padding:8px 12px;background:#16466f;color:#fff;font-size:15px;font-weight:700;border-radius:4px}
+h2{break-after:avoid;font-size:12.5px;margin:14px 0 5px;color:#16466f;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid #d3dce6;padding-bottom:2px}
+table{width:100%;border-collapse:collapse}td{padding:3px 6px;border-bottom:1px solid #eef1f5;vertical-align:top}td.k{width:24%;color:#5d6b7b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.doc{display:flex;gap:8px;margin:4px 0;break-inside:avoid}.box{flex:none;width:11px;height:11px;border:1.4px solid #16466f;margin-top:3px}
+.doc b{color:#111}.why{color:#6b7785;font-size:10.5px}
+.grp{font-weight:700;margin:10px 0 2px;color:#444}
+.loc{break-inside:avoid;margin-top:6px;padding:8px 12px;border-left:5px solid #16466f;background:#f3f6fa;font-size:12px}
+.loc.v{border-color:#0e7c66;background:#e7f5ef}.badge{display:inline-block;background:#0e7c66;color:#fff;font-weight:700;padding:1px 8px;border-radius:9px;font-size:10.5px;margin-right:6px}
+.badge.c{background:#16466f}
+.note{margin-top:6px;padding:6px 10px;background:#fff4d6;color:#6b4a00;border-radius:3px}
+.foot{margin-top:16px;border-top:1px solid #d3dce6;padding-top:6px;color:#6b7785;font-size:10px}
+</style></head><body>
+<div class="top"><div><h1>{{office}} &middot; Passport application checklist</h1><div>{{res.case}}</div></div>
+<div class="id">Entry ID: <b>{{entry_id}}</b><br>Date: {{today}}</div></div>
+<div class="rpo">Regional Passport Office (RPO): {{a.rpo|upper}}</div>
+
+<h2>Application</h2>
+<table><tr><td class="k">Applying for</td><td>{{a.applying}}{% if a.reason %}: {{a.reason}}{% endif %}</td><td class="k">Type</td><td>{{a.tatkaal}}</td></tr>
+<tr><td class="k">Booklet</td><td>{{a.booklet}}</td><td class="k">Application fee</td><td>Rs {{res.fee.total}}{% if res.fee.tatkaal %} (incl. Rs {{res.fee.tatkaal}} Tatkaal){% endif %}</td></tr></table>
+
+<h2>Applicant</h2>
+<table>
+<tr><td class="k">Name</td><td><b>{{a.given_name}} {{a.surname}}</b></td><td class="k">Gender</td><td>{{a.gender}}</td></tr>
+<tr><td class="k">Date of birth</td><td>{{a.dob}}</td><td class="k">Place of birth</td><td>{{a.pob}}</td></tr>
+<tr><td class="k">Marital status</td><td>{{a.marital}}</td><td class="k">Mobile</td><td>{{a.mobile}}</td></tr>
+<tr><td class="k">Father</td><td>{{a.father_name}}</td><td class="k">Mother</td><td>{{a.mother_name}}</td></tr>
+{% if a.spouse_name %}<tr><td class="k">Spouse</td><td>{{a.spouse_name}}</td><td class="k">E-mail</td><td>{{a.email}}</td></tr>{% elif a.email %}<tr><td class="k">E-mail</td><td colspan="3">{{a.email}}</td></tr>{% endif %}
+<tr><td class="k">Address</td><td colspan="3">{{a.house}}, {{a.city}}{% if a.taluka %}, Tal. {{a.taluka}}{% endif %}, {{a.district}}, {{a.state}} - {{a.pin}} (Police station: {{a.police_station}})</td></tr>
+{% if a.education %}<tr><td class="k">Education</td><td>{{a.education}}</td><td class="k">ECNR</td><td>{{a.ecnr}}</td></tr>{% endif %}
+</table>
+
+{% if a.old_passport_no %}<h2>Old passport</h2>
+<table><tr><td class="k">Passport no.</td><td>{{a.old_passport_no}}</td><td class="k">Name on passport</td><td>{{a.old_given}} {{a.old_surname}}</td></tr>
+<tr><td class="k">Date of birth</td><td>{{a.old_dob}}</td><td class="k">Gender</td><td>{{a.old_gender}}</td></tr>
+<tr><td class="k">Father / Mother</td><td>{{a.old_father}} / {{a.old_mother}}</td><td class="k">Spouse</td><td>{{a.old_spouse or '-'}}</td></tr>
+<tr><td class="k">Issued</td><td>{{a.old_issue_date}}</td><td class="k">Expires</td><td>{{a.old_expiry_date}}</td></tr></table>{% endif %}
+
+{% if res.changes %}<h2>Changes compared with old passport</h2><ul style="margin:0;padding-left:18px">{% for c in res.changes %}<li>{{c}}</li>{% endfor %}</ul>{% endif %}
+
+<h2>Documents to bring to the appointment (originals)</h2>
+{% for g, items in groups %}<div class="grp">{{g}}</div>
+{% for d in items %}<div class="doc"><span class="box"></span><div><b>{{d.title}}:</b> {{d.carry}}{% if d.why %} <span class="why">({{d.why}})</span>{% endif %}</div></div>{% endfor %}{% endfor %}
+{% for t in res.attend %}<div class="note">{{t}}</div>{% endfor %}
+{% if res.info %}<h2>Notes for this case</h2><ul style="margin:0;padding-left:18px">{% for t in res.info %}<li>{{t}}</li>{% endfor %}</ul>{% endif %}
+
+<h2>Appointment location</h2>
+{% if res.appointment.locked %}<div class="loc v"><span class="badge">VERIFIED</span> Book only at: <b>{{res.appointment.choices|join(', ')}}</b><br>Selected: <b>{{a.psk}}</b>. Fee for a damaged/lost passport is paid in cash and only these centres have a cash counter.</div>
+{% else %}<div class="loc"><span class="badge c">CHANGEABLE</span> Selected: <b>{{a.psk}}</b> ({{a.rpo}} RPO). The customer may book any PSK/POPSK under this RPO that suits them.</div>{% endif %}
+
+<div class="foot">Prepared by {{office}} from the details given at intake. Bring everything listed above; the passport office may ask for more at the counter.</div>
+</body></html>

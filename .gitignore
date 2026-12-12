@@ -1,0 +1,19 @@
+# secrets and local settings
+.env
+
+# customer data and runtime files: never commit
+data/
+*.pdf
+pending_sheet.jsonl
+
+# python / tooling
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+*.lnk

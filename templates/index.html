@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{office}} - Passport intake</title>
+<style>
+:root{--ink:#1b2430;--mute:#5d6b7b;--line:#d9e0e8;--bg:#eef2f6;--panel:#fff;--accent:#16466f;--go:#0e7c66;
+--err:#b3261e;--errbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4d6;--ok:#14663c;--okbg:#e4f5ea}
+*{box-sizing:border-box}body{margin:0;font:14.5px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--accent);color:#fff;padding:9px 22px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0}header .rpo{margin-left:auto;font-weight:700;background:#ffffff26;padding:2px 12px;border-radius:12px}
+#draftTag{font-size:12px;opacity:.8}
+.shell{max-width:1720px;margin:0 auto;padding:14px 20px 40px;display:grid;grid-template-columns:176px minmax(0,1fr) 400px;gap:16px;align-items:start}
+@media(max-width:1200px){.shell{grid-template-columns:150px minmax(0,1fr)}aside{grid-column:1/-1;position:static!important;max-height:none!important}}
+@media(max-width:800px){.shell{grid-template-columns:1fr}}
+nav{position:sticky;top:58px;display:flex;flex-direction:column;gap:4px}
+.step{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:8px 10px;border-radius:6px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.step:hover{background:#dde6ef}.step.on{background:#fff;box-shadow:0 0 0 1px var(--line);font-weight:700;color:var(--accent)}
+.step.hide{display:none}.step .n{width:22px;height:22px;border-radius:50%;background:#cfd9e4;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.step.on .n{background:var(--accent);color:#fff}.step .t{flex:1}.step .st{font-weight:700}.step .st.ok{color:var(--ok)}.step .st.bad{color:var(--err)}.step .st.miss{color:var(--warn)}
+.panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px 18px}.panel.show{display:block}
+.panel h2{font-size:16px;margin:0 0 12px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px 16px}
+.f.hidden{display:none}.f.w2{grid-column:span 2}@media(max-width:900px){.f.w2{grid-column:auto}}
+.lab{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:12.5px;margin-bottom:3px}.req{color:var(--err)}
+.same{font-weight:500;font-size:11.5px;color:var(--accent);white-space:nowrap;cursor:pointer}.same input{margin-right:3px}
+input[type=text],select{width:100%;height:34px;padding:4px 9px;border:1px solid #b9c4d0;border-radius:5px;font:inherit;background:#fff;text-transform:uppercase}
+select{text-transform:none}select option{text-transform:none}
+input:focus,select:focus{outline:2px solid #7fb0dc;border-color:#7fb0dc}
+input:disabled,select:disabled{background:#eef1f4;color:#8a96a3;cursor:not-allowed}input.synced,input[readonly]{background:#eef4fa;color:#34506b}
+.radios{display:flex;gap:7px;flex-wrap:wrap}.radios label{position:relative;border:1px solid #b9c4d0;border-radius:16px;padding:4px 13px;cursor:pointer;background:#fff;user-select:none}
+.radios label.on{background:var(--accent);border-color:var(--accent);color:#fff}.radios input{position:absolute;opacity:0;width:0;height:0}
+.radios label:has(input:disabled){opacity:.5;cursor:not-allowed}.radios label:has(input:focus-visible){outline:2px solid #7fb0dc}
+.hint{font-size:11.5px;color:var(--mute)}.msg>div{font-size:12px;margin-top:2px}.msg .err{color:var(--err)}.msg .warn{color:var(--warn)}
+.f.bad input[type=text],.f.bad select{border-color:var(--err);background:var(--errbg)}.f.bad .radios label{border-color:var(--err)}
+.f.fixable input,.f.fixable select,.f.fixable .radios label{box-shadow:0 0 0 2px #e8a7a3}
+.notebox .note,.master{display:block;background:var(--warnbg);color:var(--warn);padding:7px 11px;border-radius:5px;font-size:13px}
+.master{background:#e8f0f8;color:#1d3e5c;font-weight:600;cursor:pointer}
+.panel.locked .f:not(.fixable) .lab{opacity:.55}
+.stop{position:sticky;top:50px;z-index:4;background:var(--err);color:#fff;border-radius:8px;padding:10px 16px;margin-bottom:12px;box-shadow:0 4px 12px #b3261e44}
+.stop[hidden]{display:none}.stop .stop-t{font-weight:800;letter-spacing:.05em;font-size:15px}.stop ul{margin:4px 0 8px;padding-left:18px}
+.stop button{background:#fff;color:var(--err);border:0;border-radius:4px;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer;margin-right:10px}
+.actions{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn{padding:9px 20px;border:0;border-radius:5px;background:var(--go);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}.btn[disabled]{opacity:.45;cursor:not-allowed}.btn.link{background:transparent;color:var(--mute);border:0;font-weight:500;text-decoration:underline}
+aside{position:sticky;top:58px;max-height:calc(100vh - 70px);overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px}.card h2{font-size:15px;margin:0 0 8px;color:var(--accent)}
+.box{border-radius:5px;padding:7px 11px;margin-bottom:8px;font-size:13.5px}.box ul{margin:2px 0 0;padding-left:18px}.box.err{background:var(--errbg);color:var(--err)}
+.box.warn{background:var(--warnbg);color:var(--warn)}.box.info{background:#e8f0f8;color:#1d3e5c}.box.ok{background:var(--okbg);color:var(--ok)}
+.chip{display:inline-block;background:#fff;border:1px solid #e0b4b0;color:var(--err);border-radius:12px;padding:0 9px;margin:2px 3px 0 0;font-size:12px;cursor:pointer}
+.docs h3{font-size:11.5px;margin:10px 0 3px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.docs ul{margin:0;padding-left:17px}.docs li{margin-bottom:4px;font-size:13.5px}.docs .why{color:var(--mute);font-size:12px}
+.loc{border-left:4px solid var(--accent);padding:6px 10px;background:#f5f8fb;font-size:13.5px}.loc.locked{border-color:var(--go);background:var(--okbg)}
+#banner{display:none;margin-bottom:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1b2430;color:#fff;padding:10px 18px;border-radius:6px;display:none;z-index:9}
+</style></head><body>
+<header><h1>{{office}} &middot; Passport intake</h1><span id="draftTag"></span><span class="rpo" id="rpoTag" style="display:none"></span></header>
+<div class="shell">
+ <nav id="steps"></nav>
+ <div>
+  <div id="stopbar" class="stop" hidden><div class="stop-t">CASE NOT POSSIBLE: FORM LOCKED</div><ul id="stopList"></ul>
+   <button type="button" id="stopGo">Go to the field to fix</button><span>Change the highlighted field, or start a new application.</span></div>
+  <div id="banner" class="box info"><span id="bannerText"></span> <button class="btn ghost" id="restoreBtn" type="button">Restore</button> <button class="btn ghost" id="discardBtn" type="button">Discard</button></div>
+  <div id="panels"></div>
+  <div class="actions">
+   <button class="btn ghost" id="backBtn" type="button">Back</button>
+   <button class="btn" id="nextBtn" type="button">Next</button>
+   <button class="btn link" id="newBtn" type="button">New application</button>
+   <span class="hint">Nothing is stored after Submit. A draft stays on this PC only until you submit.</span>
+  </div>
+ </div>
+ <aside><div class="card"><h2 id="caseTitle">Live checklist</h2><div id="side"><p class="hint">Required documents appear here as you fill the form.</p></div></div></aside>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const SCHEMA = {{ schema|tojson }};
+const FLD = {}, SECOF = {};
+SCHEMA.forEach((s,i)=>s.fields.forEach(f=>{FLD[f.key]=f;SECOF[f.key]=i}));
+const DEFAULT_KEYS=['id_proof','address_proof','addl_address_proof','dob_proof'];
+let cur=0,last=null,fixSet=null,secVisible=[],touched=new Set(),seen=new Set(),showAll=false,timer=null,saveTimer=null,booting=true;
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ctl=k=>document.querySelector(`[data-key="${k}"]`), radioBox=k=>document.querySelector(`[data-radio="${k}"]`), wrap=k=>document.querySelector(`[data-fld="${k}"]`);
+const SAN={
+ name:v=>v.toUpperCase().replace(/[^A-Z ]/g,'').replace(/\s{2,}/g,' '),
+ digits:(v,f)=>v.replace(/\D/g,'').slice(0,f.maxlen||99),
+ alnum:(v,f)=>v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,f.maxlen||99),
+ date:v=>{const d=v.replace(/\D/g,'').slice(0,8);return d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d},
+ text:v=>v.toUpperCase().replace(/\s{2,}/g,' ')
+};
+function getVal(k){const f=FLD[k];if(f.type==='radio'){const c=radioBox(k).querySelector('input:checked');return c?c.value:''}const e=ctl(k);return e?e.value:''}
+function setVal(k,v){const f=FLD[k];if(f.type==='radio'){radioBox(k).querySelectorAll('input').forEach(i=>i.checked=(i.value===v));paintRadios();return}
+ const e=ctl(k);if(!e)return;if(e.tagName==='SELECT'&&v&&![...e.options].some(o=>o.value===v)){const o=document.createElement('option');o.textContent=v;e.appendChild(o)}e.value=v}
+function paintRadios(){document.querySelectorAll('[data-radio] label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked))}
+
+function fieldEl(f){
+ const d=document.createElement('div');d.className='f'+(f.wide?' w2':'');d.dataset.fld=f.key;
+ if(f.type==='note'){d.className='f w2 notebox';d.innerHTML=`<div class="note">${esc(f.label)}</div>`;return d}
+ if(f.type==='master'){d.className='f w2';d.innerHTML=`<label class="master"><input type="checkbox" id="sameAll"> ${esc(f.label)}</label>`;return d}
+ let c='';
+ if(f.type==='select')c=`<select data-key="${f.key}"><option value="">Select</option>${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.type==='radio')c=`<div class="radios" data-radio="${f.key}">${f.options.map(o=>`<label><input type="radio" name="${f.key}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`;
+ else if(f.type==='combo')c=`<input type="text" data-key="${f.key}" list="dl_${f.key}" autocomplete="off"><datalist id="dl_${f.key}"></datalist>`;
+ else c=`<input type="text" data-key="${f.key}" autocomplete="off" ${f.kind==='digits'?'inputmode="numeric"':''} ${f.kind==='date'?'inputmode="numeric" placeholder="DD/MM/YYYY"':''} ${f.maxlen?`maxlength="${f.maxlen}"`:''}>`;
+ const same=f.same?`<label class="same"><input type="checkbox" data-same="${f.key}" data-src="${f.same}">Same as application</label>`:'';
+ d.innerHTML=`<div class="lab"><span>${esc(f.label)}${f.req?'<span class="req"> *</span>':''}</span>${same}</div>${c}<div class="hint">${esc(f.hint||'')}</div><div class="msg"></div>`;
+ return d;
+}
+function build(){
+ SCHEMA.forEach((sec,i)=>{
+  const p=document.createElement('section');p.className='panel';p.dataset.sec=i;
+  p.innerHTML=`<h2>${esc(sec.title)}</h2><div class="grid"></div>`;
+  sec.fields.forEach(f=>p.querySelector('.grid').appendChild(fieldEl(f)));
+  $('#panels').appendChild(p);
+  const b=document.createElement('button');b.type='button';b.className='step';b.dataset.sec=i;
+  b.innerHTML=`<span class="n">${i+1}</span><span class="t">${esc(sec.title)}</span><span class="st"></span>`;b.onclick=()=>go(i);$('#steps').appendChild(b);
+ });
+}
+function answers(){
+ const a={};for(const k in FLD){const t=FLD[k].type;if(t==='note'||t==='master')continue;a[k]=getVal(k)}
+ document.querySelectorAll('[data-same]:checked').forEach(c=>a['_same_'+c.dataset.same]='1');return a;
+}
+function setAnswers(a){
+ Object.entries(a).forEach(([k,v])=>{
+  if(k.startsWith('_same_')){const cb=document.querySelector(`[data-same="${k.slice(6)}"]`);if(cb)cb.checked=true;return}
+  if(FLD[k]&&FLD[k].type!=='note'&&FLD[k].type!=='master'){setVal(k,v);if(v&&DEFAULT_KEYS.includes(k))touched.add(k)}
+ });syncSame();
+}
+function sanitize(el){
+ const f=FLD[el.dataset.key],kind=f.type==='combo'?'text':(f.kind||'text');let v=el.value;const pos=el.selectionStart,before=v.length;
+ v=SAN[kind](v,f);if(v!==el.value){el.value=v;try{const np=kind==='date'?v.length:Math.max(0,pos+v.length-before);el.setSelectionRange(np,np)}catch(e){}}
+}
+function syncSame(){
+ document.querySelectorAll('[data-same]').forEach(cb=>{
+  const dst=cb.dataset.same,on=cb.checked;if(on)setVal(dst,getVal(cb.dataset.src));
+  const f=FLD[dst];if(f.type==='radio')radioBox(dst).querySelectorAll('input').forEach(i=>i.dataset.lock=on?'1':'');
+  else{const e=ctl(dst);if(e){e.readOnly=on;e.classList.toggle('synced',on)}}
+ });
+ const all=[...document.querySelectorAll('[data-same]')],sa=$('#sameAll');if(sa)sa.checked=all.length>0&&all.every(c=>c.checked);
+ refreshDisabled();
+}
+function refreshDisabled(){
+ document.querySelectorAll('input[data-key],select[data-key]').forEach(e=>e.disabled=!!(fixSet&&!fixSet.has(e.dataset.key)));
+ document.querySelectorAll('[data-radio]').forEach(r=>{const k=r.dataset.radio;r.querySelectorAll('input').forEach(i=>i.disabled=!!(fixSet&&!fixSet.has(k))||i.dataset.lock==='1')});
+ document.querySelectorAll('[data-same]').forEach(c=>c.disabled=!!(fixSet&&!fixSet.has(c.dataset.same)));
+ const sa=$('#sameAll');if(sa)sa.disabled=!!fixSet;
+ document.querySelectorAll('.f').forEach(f=>f.classList.toggle('fixable',!!(fixSet&&fixSet.has(f.dataset.fld))));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('locked',!!fixSet));
+}
+function touch(k){if(DEFAULT_KEYS.includes(k))touched.add(k)}
+function after(k){
+ if(k==='education'){const v=getVal('education');if(v&&v!=='Below 10th pass')setVal('ecnr','Yes')}
+ syncSame();schedule();
+}
+function applyDefaults(minor){
+ const want={id_proof:'Aadhaar',address_proof:'Aadhaar',addl_address_proof:minor?'':'Bank passbook (with photo)',dob_proof:minor?'Birth certificate':'PAN card'};
+ let ch=false;DEFAULT_KEYS.forEach(k=>{if(!touched.has(k)&&getVal(k)!==want[k]){setVal(k,want[k]);ch=true}});return ch;
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(evaluate,200)}
+async function evaluate(){
+ const a=answers();
+ const r=await fetch('/api/evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
+ last=await r.json();
+ if(applyDefaults(last.facts.minor===true))return evaluate();
+ apply(last);
+ clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{await fetch('/api/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answers())});$('#draftTag').textContent='draft saved on this PC'},900);
+}
+function go(i,focus=true){
+ if(!secVisible[i])return;cur=i;
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',+p.dataset.sec===i));
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.sec===i));
+ const v=visSecs(),p=v.indexOf(i),lastStep=p===v.length-1;
+ $('#backBtn').disabled=p<=0;$('#nextBtn').textContent=lastStep?'Submit: PDF + sheet':'Next';
+ $('#nextBtn').disabled=lastStep&&!(last&&last.ok);
+ if(focus&&!booting){const e=[...document.querySelectorAll(`.panel[data-sec="${i}"] .f:not(.hidden) input[type=text]:not(:disabled):not([readonly]),.panel[data-sec="${i}"] .f:not(.hidden) select:not(:disabled)`)].find(x=>!x.value);if(e)e.focus()}
+}
+const visSecs=()=>SCHEMA.map((s,i)=>i).filter(i=>secVisible[i]);
+function apply(res){
+ const vis=new Set(res.visible);
+ document.querySelectorAll('.f').forEach(f=>f.classList.toggle('hidden',!vis.has(f.dataset.fld)));
+ secVisible=SCHEMA.map(s=>s.fields.some(f=>vis.has(f.key)));
+ Object.entries(res.choices).forEach(([k,list])=>{
+  const e=ctl(k);if(!e)return;
+  if(e.tagName==='SELECT'){const c=e.value;e.innerHTML='<option value="">Select</option>'+list.map(o=>`<option>${esc(o)}</option>`).join('');e.value=list.includes(c)?c:''}
+  else{const dl=document.getElementById('dl_'+k);if(dl)dl.innerHTML=list.map(o=>`<option value="${esc(o)}">`).join('')}
+ });
+ paintRadios();
+ // messages
+ const msgs={};
+ res.blocks.forEach(b=>(msgs[b.key]=msgs[b.key]||[]).push(['err',b.msg]));
+ res.warnings.forEach(b=>(msgs[b.key]=msgs[b.key]||[]).push(['warn',b.msg]));
+ res.missing.forEach(k=>{if(showAll||seen.has(SECOF[k]))(msgs[k]=msgs[k]||[]).push(['err','Required'])});
+ document.querySelectorAll('.f').forEach(f=>{
+  const m=msgs[f.dataset.fld]||[],box=f.querySelector('.msg');if(!box)return;
+  box.innerHTML=m.map(x=>`<div class="${x[0]}">${esc(x[1])}</div>`).join('');f.classList.toggle('bad',m.some(x=>x[0]==='err'));
+ });
+ // stop banner + lock
+ const stops=res.blocks.filter(b=>b.stop);
+ fixSet=stops.length?new Set(stops.flatMap(b=>b.fix)):null;
+ $('#stopbar').hidden=!stops.length;$('#stopList').innerHTML=stops.map(b=>`<li>${esc(b.msg)}</li>`).join('');
+ $('#stopGo').onclick=()=>{const k=stops[0].fix.find(x=>vis.has(x))||stops[0].fix[0];go(SECOF[k],false);const e=ctl(k)||(radioBox(k)&&radioBox(k).querySelector('input'));if(e)e.focus()};
+ syncSyncedOnly();
+ // nav status
+ let num=0;document.querySelectorAll('.step').forEach(s=>{
+  const i=+s.dataset.sec,keys=SCHEMA[i].fields.map(f=>f.key);s.classList.toggle('hide',!secVisible[i]);if(secVisible[i])s.querySelector('.n').textContent=++num;
+  const err=res.blocks.some(b=>keys.includes(b.key)),miss=res.missing.some(k=>keys.includes(k)),st=s.querySelector('.st');
+  st.className='st';st.textContent='';
+  if(err){st.textContent='!';st.classList.add('bad')}else if(seen.has(i)&&!miss){st.textContent='✓';st.classList.add('ok')}else if(seen.has(i)&&miss){st.textContent='•';st.classList.add('miss')}
+ });
+ if(!secVisible[cur]){const v=visSecs();go(v.find(i=>i>cur)??v[0],false)}else go(cur,false);
+ const rpo=ctl('rpo').value;$('#rpoTag').style.display=rpo?'':'none';$('#rpoTag').textContent='RPO '+rpo;
+ renderSide(res,rpo);
+}
+function syncSyncedOnly(){refreshDisabled()}
+function renderSide(res,rpo){
+ $('#caseTitle').textContent=res.case||'Live checklist';
+ let h='';
+ if(res.missing.length)h+=`<div class="box err"><b>Still needed (${res.missing.length})</b><div>${res.missing.map(k=>`<span class="chip" data-go="${k}">${esc(FLD[k].label.split('(')[0].replace('?','').trim().slice(0,30))}</span>`).join('')}</div></div>`;
+ else if(res.ok)h+=`<div class="box ok"><b>Ready to submit.</b> Go to the last step.</div>`;
+ const nonstop=res.blocks.filter(b=>!b.stop);
+ if(nonstop.length)h+=`<div class="box err"><ul>${nonstop.map(b=>`<li>${esc(b.msg)}</li>`).join('')}</ul></div>`;
+ if(res.changes.length)h+=`<div class="box info"><b>Changes found against old passport</b><ul>${res.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;
+ if(res.info.length)h+=`<div class="box info"><ul>${res.info.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`;
+ if(res.warnings.length)h+=`<div class="box warn"><ul>${res.warnings.map(b=>`<li>${esc(b.msg)}</li>`).join('')}</ul></div>`;
+ if(res.fee.total)h+=`<div class="box ok">Fee: ${(res.fee.rebate||res.fee.tatkaal)?`Rs ${res.fee.base}${res.fee.rebate?' - '+res.fee.rebate+' rebate':''}${res.fee.tatkaal?' + '+res.fee.tatkaal+' Tatkaal':''} = `:''}<b>Rs ${res.fee.total}</b></div>`;
+ const g={};res.docs.forEach(d=>(g[d.group]=g[d.group]||[]).push(d));
+ h+='<div class="docs">'+Object.entries(g).map(([n,l])=>`<h3>${esc(n)}</h3><ul>${l.map(d=>`<li><b>${esc(d.title)}</b>: ${esc(d.carry)}${d.why?` <span class="why">(${esc(d.why)})</span>`:''}</li>`).join('')}</ul>`).join('')+'</div>';
+ if(res.attend.length)h+=`<div class="box warn" style="margin-top:8px">${res.attend.map(esc).join('<br>')}</div>`;
+ if(rpo)h+=`<h3 style="font-size:11.5px;color:var(--mute);margin:10px 0 3px;text-transform:uppercase;letter-spacing:.05em">Appointment</h3><div class="loc ${res.appointment.locked?'locked':''}">${esc(res.appointment.line)}</div>`;
+ $('#side').innerHTML=h||'<p class="hint">Required documents appear here as you fill the form.</p>';
+ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const k=c.dataset.go;seen.add(SECOF[k]);go(SECOF[k],false);const e=ctl(k)||radioBox(k).querySelector('input');if(e)e.focus();evaluate()});
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',5000)}
+async function submit(){
+ showAll=true;
+ const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answers())});
+ if(!r.ok){const j=await r.json();toast(j.error||'Cannot submit');return evaluate()}
+ const blob=await r.blob(),name=r.headers.get('X-Filename')||'passport_checklist.pdf',u=URL.createObjectURL(blob),l=document.createElement('a');
+ l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();URL.revokeObjectURL(u);
+ toast(`${r.headers.get('X-Entry-Id')}: PDF downloaded. Sheet: ${r.headers.get('X-Sheet-Status')}`);clearForm(false);
+}
+function clearForm(askServer=true){
+ document.querySelectorAll('input[data-key]').forEach(e=>{e.value='';e.readOnly=false});
+ document.querySelectorAll('select[data-key]').forEach(e=>e.value='');
+ document.querySelectorAll('[data-radio] input').forEach(e=>{e.checked=false;e.dataset.lock=''});
+ document.querySelectorAll('[data-same]').forEach(c=>c.checked=false);
+ touched.clear();seen.clear();showAll=false;cur=0;fixSet=null;if(askServer)fetch('/api/draft',{method:'DELETE'});$('#draftTag').textContent='';
+ evaluate().then(()=>go(0));
+}
+// ---- events
+const P=$('#panels');
+P.addEventListener('input',e=>{const t=e.target;if(t.matches('input[data-key]')){sanitize(t);touch(t.dataset.key);after(t.dataset.key)}});
+P.addEventListener('change',e=>{const t=e.target;
+ if(t.matches('input[type=radio]')){const k=t.closest('[data-radio]').dataset.radio;touch(k);paintRadios();after(k)}
+ else if(t.matches('select[data-key]')){touch(t.dataset.key);after(t.dataset.key)}
+ else if(t.matches('[data-same]')){syncSame();schedule()}
+ else if(t.id==='sameAll'){document.querySelectorAll('[data-same]').forEach(c=>{if(!c.disabled)c.checked=t.checked});syncSame();schedule()}
+});
+P.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('input[type=text]')){e.preventDefault();
+  const els=[...document.querySelectorAll(`.panel[data-sec="${cur}"] .f:not(.hidden) input[type=text]:not(:disabled):not([readonly]),.panel[data-sec="${cur}"] .f:not(.hidden) select:not(:disabled)`)];
+  const i=els.indexOf(e.target);if(i>=0&&i<els.length-1)els[i+1].focus();else $('#nextBtn').click();}
+});
+$('#nextBtn').onclick=()=>{seen.add(cur);const v=visSecs(),p=v.indexOf(cur);if(p<v.length-1){go(v[p+1]);evaluate()}else submit()};
+$('#backBtn').onclick=()=>{const v=visSecs(),p=v.indexOf(cur);if(p>0)go(v[p-1])};
+$('#newBtn').onclick=()=>{if(confirm('Clear this form and start a new application?'))clearForm(true)};
+build();applyDefaults(false);
+fetch('/api/draft').then(r=>r.json()).then(d=>{
+ if(d&&d.answers){$('#banner').style.display='block';$('#bannerText').textContent='A draft saved '+d.saved_at+' was found on this PC.';
+  $('#restoreBtn').onclick=async()=>{setAnswers(d.answers);await evaluate();setAnswers(d.answers);await evaluate();$('#banner').style.display='none'};
+  $('#discardBtn').onclick=()=>{fetch('/api/draft',{method:'DELETE'});$('#banner').style.display='none'};}
+});
+evaluate().then(()=>{booting=false;go(0,false)});
+</script></body></html>

@@ -1,0 +1,31 @@
+{
+ "id_proof": [
+  {"label": "Aadhaar", "doc": "aadhaar"}, {"label": "PAN card", "doc": "pan"},
+  {"label": "Voter ID", "doc": "voter_id"}, {"label": "Driving licence", "doc": "driving_licence"}
+ ],
+ "address_proof": [
+  {"label": "Aadhaar", "doc": "aadhaar"}, {"label": "Bank passbook (with photo)", "doc": "bank_passbook"},
+  {"label": "Electricity bill", "doc": "electricity_bill"}, {"label": "Water bill", "doc": "water_bill"},
+  {"label": "Gas connection bill", "doc": "gas_bill"}, {"label": "Postpaid phone bill", "doc": "phone_bill"},
+  {"label": "Rent agreement", "doc": "rent_agreement"}, {"label": "Voter ID", "doc": "voter_id"},
+  {"label": "Spouse's passport copy", "doc": "spouse_passport_copy"},
+  {"label": "Parent's passport copy (minors)", "doc": "parent_passport_copy"},
+  {"label": "Income Tax assessment order", "doc": "it_order"}
+ ],
+ "dob_proof": [
+  {"label": "Birth certificate", "doc": "birth_certificate"}, {"label": "SSC / school leaving certificate", "doc": "ssc"},
+  {"label": "PAN card", "doc": "pan"}, {"label": "Driving licence", "doc": "driving_licence"},
+  {"label": "Voter ID", "doc": "voter_id"}, {"label": "LIC policy bond", "doc": "lic_bond"}
+ ],
+ "ecnr_proof": [
+  {"label": "SSC (10th) certificate", "doc": "ssc"}, {"label": "Higher education certificate (HSC / diploma / degree)", "doc": "higher_edu"},
+  {"label": "Age above 50 (DOB proof)", "doc": "age50_proof"}, {"label": "Income-tax payer proof", "doc": "itr_proof"},
+  {"label": "Professional degree", "doc": "professional_degree"}, {"label": "Government servant ID / certificate", "doc": "govt_id"}
+ ],
+ "education": ["Below 10th pass", "10th pass and above, below graduate", "Graduate and above", "Post graduate and above"],
+ "marital": ["Single", "Married", "Divorced", "Widowed", "Separated"],
+ "reason": ["Renewal (expired / about to expire)", "Pages exhausted", "Damaged (readable)", "Damaged beyond recognition", "Lost / stolen"],
+ "aadhaar_status": ["Aadhaar available and name matches the application", "Aadhaar available but name is different", "Aadhaar not available", "Parent is deceased"],
+ "absent_parent": ["Father", "Mother"],
+ "absent_reason": ["Abroad / cannot come", "Deceased", "Divorced (custody with applying parent)", "Separated (no court case)", "Deserted / whereabouts unknown", "Child born out of wedlock (single parent)"]
+}
